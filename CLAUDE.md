@@ -86,3 +86,11 @@ judge install instructions.
     2 vCPU / 3.7 GB RAM / 29 GB. SSH: `ssh -i "../codegeist-loreforge.pem" ubuntu@13.211.20.11`.
     Old host 13-237-159-217 is the previous Lore deploy.
   - Removed the Pulse hooks from ~/.claude/settings.json (backup: settings.json.bak-pulse-20261220).
+  - Forge app registered: id `ari:cloud:ecosystem::app/1dcb6fe0-664e-4724-bad5-4cada2950ce2`, Developer Space
+    `lore-codegeist` (4221afde-2f1e-42d9-b874-9ef86d5ebe5b). Deployed to development (approval
+    SYSTEM_USER_CHANGE_RULE acknowledged: the generic app user isn't mentionable; the agent has its own account).
+  - Lore side on branch `codegeist-forge` (commit 2eb458f): `backend/lore/forge_api.py` + 14 tests. Server `.env`
+    = old Lore .env + LORE_DOMAIN, FORGE_APP_ID, STEWARD_POLL_SECONDS=0. Deploy: `BRANCH=codegeist-forge bash ec2-setup.sh`.
+  - Server up (https://13-211-20-11.sslip.io/health 200; /a2a -> 401 unsigned). App installed on lorefroge
+    (development env). Created project LORE (id 10000) + LORE-1 "Phase 1 check". Gate test: user assigns LORE-1 to Lore.
+  - SSH to EC2 times out (port 22 open only to the user's old IP; HTTPS fine): update the security group.

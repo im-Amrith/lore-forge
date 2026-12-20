@@ -11,10 +11,12 @@ Main page: https://developer.atlassian.com/platform/forge/remote-agents-in-jira/
    `x-forge-oauth-system` header.
 2. **Endpoint `route` shape is inconsistent in the docs.** The remote-agents example uses
    `route: /a2a/json-rpc` (a string); the endpoint reference uses `route: { path: /webtrigger }`.
-   Resolve with `forge lint`. (TODO: record the winner here.)
+   Resolved 20 Dec: `route: { path: /a2a }` passes `forge lint` and deploys.
 3. **Extra scope `read:app-system-token`.** The docs' example manifest lists `read:app-system-token`
    (and `read:app-user-token`). The brief says only read:jira-work, write:jira-work, read:jira-user unless
    proven needed. Plan: try without it; if `x-forge-oauth-system` doesn't arrive, add it and note it here.
+   **Resolved 20 Dec:** `forge install` adds `read:app-system-token` by itself when an endpoint enables
+   `appSystemToken`; it's not in our manifest but is in the installed scopes.
 4. **`productContexts: [jira]`** is set on `rovo:agentConnector` in the docs example; the sketch omitted it.
 5. **Runtime:** docs recommend `nodejs24.x`; the sketch had `nodejs22.x`.
 6. **Remote `operations`:** docs example uses `[compute, storage]`; `compute` is what `invokeRemote`
