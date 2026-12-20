@@ -1,0 +1,60 @@
+app:
+  id: ari:cloud:ecosystem::app/1dcb6fe0-664e-4724-bad5-4cada2950ce2
+  runtime:
+    name: nodejs24.x
+
+modules:
+  rovo:agentConnector:
+    - key: lore-agent
+      name: Lore
+      description: >
+        Assign Lore a ticket: it comments with the earlier decision on this
+        behaviour, who really knows the code, and what else usually changes with
+        it. Every claim links to its source.
+      icon: resource:agent-resources;lore.svg
+      productContexts:
+        - jira
+      protocols:
+        agent2Agent:
+          version: "1.0"
+          jsonRpcTransport:
+            endpoint: a2a-endpoint
+
+  trigger:
+    - key: lifecycle-trigger
+      endpoint: installed-endpoint
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+
+  endpoint:
+    - key: a2a-endpoint
+      remote: lore-remote
+      route:
+        path: /a2a
+      auth:
+        appSystemToken:
+          enabled: true
+    - key: installed-endpoint
+      remote: lore-remote
+      route:
+        path: /forge/installed
+      auth:
+        appSystemToken:
+          enabled: true
+
+remotes:
+  - key: lore-remote
+    baseUrl: https://13-211-20-11.sslip.io
+    operations:
+      - compute
+
+resources:
+  - key: agent-resources
+    path: static/agent
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user

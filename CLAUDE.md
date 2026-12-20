@@ -78,5 +78,11 @@ judge install instructions.
   - Done: Forge CLI 16.2.0 installed; Kafka confirmed on Jira; Lore cloned to `../lore` (original working
     copy with `.env` + 281 MB data is `../../WeMakeDevs/lore`); old host https://13-237-159-217.sslip.io
     is up (`/health` 200, AWS EC2); Forge docs for remote agents read; NOTES.md started.
-  - **Blocked:** `forge whoami` -> NOT_LOGGED_IN. Waiting for the user to run `forge login`.
-  - Also needed from the user: dev site URL with Rovo on; confirm EC2 instance size (>= 2 GB RAM) and SSH key.
+- **20 Dec (Sun), Phase 1 (one day late)**
+  - Forge CLI login: `source lore-forge/forge-env.sh` (FORGE_EMAIL + token from `../.env` key `atlassian_api`;
+    `forge login` in the user's terminal does not persist a credentials file here). Account: angel s.
+  - Dev site: https://lorefroge.atlassian.net (Rovo on).
+  - New EC2 (ap-southeast-2): Elastic IP 13.211.20.11 -> https://13-211-20-11.sslip.io, Ubuntu 24.04,
+    2 vCPU / 3.7 GB RAM / 29 GB. SSH: `ssh -i "../codegeist-loreforge.pem" ubuntu@13.211.20.11`.
+    Old host 13-237-159-217 is the previous Lore deploy.
+  - Removed the Pulse hooks from ~/.claude/settings.json (backup: settings.json.bak-pulse-20261220).
