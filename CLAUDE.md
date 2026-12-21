@@ -6,7 +6,7 @@ Rovo agent in Jira. The Lore backend stays where it runs; this folder holds only
 - **Deadline:** Tue 22 Dec 2026, 12:00 PM PT (Wed 23 Dec 1:30 AM IST). Ready to submit by Tue 22 Dec 11 PM IST.
 - **Category:** Apps for Software Teams. **Bonus:** Best Agents (`rovo:agentConnector`).
 - **Pitch:** "Before you reopen a ticket or a decision, know why it was made and who actually knows the code."
-- Full brief: `../Lore for Jira Codegeist 2026 architecture.md`.
+- Full brief: `docs/BRIEF.md`. Handoff (21 Dec): `HANDOFF.md`.
 
 ## What it does
 
@@ -94,3 +94,5 @@ judge install instructions.
   - Server up (https://13-211-20-11.sslip.io/health 200; /a2a -> 401 unsigned). App installed on lorefroge
     (development env). Created project LORE (id 10000) + LORE-1 "Phase 1 check". Gate test: user assigns LORE-1 to Lore.
   - SSH to EC2 times out (port 22 open only to the user's old IP; HTTPS fine): update the security group.
+- **21 Dec (Mon): handed off to teammate.** See HANDOFF.md. Phase 1 gate still blocked: Rovo not yet active on
+  lorefroge (admin Agents site picker empty). `forge-env.sh` now reads `forge_email` from `../.env` too.
